@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 *.local
+Sign Speak/
 
 # Editor directories and files
 .vscode/*
@@ -22,3 +23,59 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# ── Python / Training pipeline ────────────────────────────────────────────────
+# Virtual environment
+training/.venv/
+training/venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Large data & model artefacts (download / generate locally)
+training/data/
+training/models/
+training/reports/
+
+# TF.js exported browser model is required at runtime on static hosts.
+# Keep these files versioned when publishing the V2 demo.
+!public/v2/model/*.json
+!public/v2/model/*.bin
+!public/v2/model/README.md
+
+# Jupyter
+.ipynb_checkpoints/
+training/.venv/
+*.mp4
+*.webm
+*.mkv
+*.npy
+*.h5
+*.hdf5
+*.keras
+# Python virtual environments
+training/.venv/
+training/.venv-export/
+.venv/
+venv/
+
+# Local export/temp
+export_upload/
+patch_model.js
+
+# Training outputs / generated models
+models/
+training/models/
+
+# ML datasets and generated data
+*.mp4
+*.webm
+*.mkv
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.keras
+C:/Web-Dev/Datasets/
