@@ -1,23 +1,24 @@
-# SignSpeak v2 - TCN Inference Module
+# SignSpeak TCN App
 
-This directory contains all v2-specific React source files.
-V1 files in `src/` outside this directory are untouched.
+This directory contains the React source for the public SignSpeak app experience.
+The app is mounted directly from `src/main.jsx`; legacy version query parameters
+are normalized away and do not switch modes.
 
 ## Directory Layout
 
 ```text
 src/v2/
-├── hooks/
-│   ├── useV2HandDetection.js
-│   └── useV2Prediction.js
-├── components/
-│   ├── V2Overlay.jsx
-│   └── V2PredictionBadge.jsx
-├── utils/
-│   ├── landmarkNormalizer.js
-│   ├── frameBuffer.js
-│   └── modelLoader.js
-└── README.md
+  hooks/
+    useV2HandDetection.js
+    useV2Prediction.js
+  components/
+    V2Overlay.jsx
+    V2PredictionBadge.jsx
+  utils/
+    landmarkNormalizer.js
+    frameBuffer.js
+    modelLoader.js
+  README.md
 ```
 
 ## Data Flow
@@ -39,7 +40,7 @@ The commit-stability logic lives entirely in `useV2Prediction.js`.
 `useV2HandDetection` fires `onNoHand()` when all hands disappear.
 `V2Demo.jsx` passes `clearOnNoHand` from `useV2Prediction` as this callback.
 This resets live prediction state and allows the same sign to be committed
-again after the hands leave and re-enter frame.
+again after the hands leave and re-enter the frame.
 
 ## Model Contract
 
@@ -57,7 +58,7 @@ Exported TF.js model files live at:
 
 ```text
 public/v2/model/
-├── model.json
-├── label_map.json
-└── group1-shard*.bin
+  model.json
+  label_map.json
+  group1-shard*.bin
 ```

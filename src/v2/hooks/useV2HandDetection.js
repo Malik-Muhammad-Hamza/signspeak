@@ -8,8 +8,8 @@
  * Also exposes `onNoHand` callback so the caller can clear prediction state
  * when the hand leaves the frame — preventing stale liveLabel in the UI.
  *
- * MediaPipe Hands is loaded on-demand via dynamic <script> injection so that
- * v1 users are never affected (the CDN scripts are NOT in index.html).
+ * MediaPipe Hands is loaded on-demand via dynamic <script> injection instead
+ * of being bundled into index.html.
  *
  * Props / options
  * ---------------

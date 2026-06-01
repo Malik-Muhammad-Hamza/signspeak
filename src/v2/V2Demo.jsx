@@ -4,8 +4,6 @@
  * Self-contained demonstration of the full v2 inference pipeline:
  *   Webcam → MediaPipe → frameBuffer → TF.js TCN → commit-stability logic → UI
  *
- * Isolated from v1. Mounted when URL contains ?v=2.
- *
  * Note: This is a research prototype. It recognises a limited set of
  * ASL word signs and is not a full ASL translator.
  */
@@ -84,12 +82,6 @@ const SIGN_GROUPS = [
 const LogoIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F97316" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: 8 }}>
     <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
-  </svg>
-);
-
-const ChevronLeftIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <polyline points="15 18 9 12 15 6" />
   </svg>
 );
 
@@ -232,10 +224,6 @@ export default function V2Demo() {
           >
             Supported Signs
           </button>
-          <a href="?" className="v2-btn v2-btn-secondary">
-            <ChevronLeftIcon />
-            Classic V1
-          </a>
         </nav>
       </header>
 
