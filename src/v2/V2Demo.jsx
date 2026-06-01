@@ -15,7 +15,7 @@ import { useV2Prediction } from './hooks/useV2Prediction';
 import V2PredictionBadge from './components/V2PredictionBadge';
 
 
-const WEBCAM_CONSTRAINTS = { width: 640, height: 480, facingMode: 'user' };
+
 
 // Display name overrides (internal label -> display string)
 const DISPLAY_LABELS = {
@@ -100,6 +100,13 @@ const DeleteIcon = () => (
   </svg>
 );
 
+const CameraIcon = () => (
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: 6 }}>
+    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+    <circle cx="12" cy="13" r="4" />
+  </svg>
+);
+
 const SpeakIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
     <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
@@ -124,6 +131,7 @@ export default function V2Demo() {
   const [webcamReady,    setWebcamReady]    = useState(false);
   const [showHowItWorks, setShowHowItWorks] = useState(false);
   const [showSupportedSigns, setShowSupportedSigns] = useState(false);
+  const [facingMode, setFacingMode] = useState('user');
 
   // Close modals on Escape key
   const handleKeyDown = useCallback((e) => {
@@ -157,6 +165,22 @@ export default function V2Demo() {
     modelReady,
     error: modelError,
   } = useV2Prediction({ onCommit: commitWord });
+
+  const toggleCamera = () => {
+    const nextMode = facingMode === 'user' ? 'environment' : 'user';
+    setWebcamReady(false);
+    setFacingMode(nextMode);
+    resetPrediction();
+  };
+
+  const handleWebcamError = useCallback((err) => {
+    console.warn('[V2Demo] Webcam error:', err);
+    if (facingMode === 'environment') {
+      alert('Rear camera is not available on this device.');
+      setFacingMode('user');
+      resetPrediction();
+    }
+  }, [facingMode, resetPrediction]);
 
   // ── Hand detection hook ──────────────────────────────────────────────────────
   const { error: handError, handsDetectedCount: _handsDetectedCount } = useV2HandDetection({
@@ -236,6 +260,25 @@ export default function V2Demo() {
                 <ActivePulseIcon />
                 <span style={styles.cardHeaderTitle}>Gesture Camera</span>
               </div>
+              <button
+                type="button"
+                className="v2-btn v2-btn-secondary"
+                aria-label="Switch camera"
+                style={{
+                  padding: '4px 12px',
+                  minHeight: '30px',
+                  fontSize: '11px',
+                  borderRadius: '999px',
+                  fontWeight: 600,
+                  marginLeft: 'auto',
+                  marginRight: '12px',
+                  flexShrink: 0,
+                }}
+                onClick={toggleCamera}
+              >
+                <CameraIcon />
+                Switch Camera
+              </button>
               <div style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -282,10 +325,15 @@ export default function V2Demo() {
             <div className="v2-camera-wrap" style={styles.cameraWrap}>
               <Webcam
                 ref={webcamRef}
-                videoConstraints={WEBCAM_CONSTRAINTS}
+                videoConstraints={{
+                  width: 640,
+                  height: 480,
+                  facingMode: { ideal: facingMode },
+                }}
                 style={styles.webcam}
-                mirrored
+                mirrored={facingMode === 'user'}
                 onUserMedia={handleWebcamReady}
+                onUserMediaError={handleWebcamError}
               />
               <canvas ref={canvasRef} width={640} height={480} style={styles.canvas} />
             </div>
