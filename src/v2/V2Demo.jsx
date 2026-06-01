@@ -406,11 +406,11 @@ export default function V2Demo() {
             </div>
 
             <div className="v2-controls-row" style={styles.controlsRow}>
-              <button className="v2-btn v2-btn-secondary" style={{ flex: 1 }} onClick={deleteLastWord}>
+              <button className="v2-btn v2-btn-secondary" onClick={deleteLastWord}>
                 <DeleteIcon />
                 Delete Last
               </button>
-              <button className="v2-btn v2-btn-danger" style={{ flex: 1, backgroundColor: 'rgba(239, 68, 68, 0.08)', color: '#EF4444', border: '1px solid rgba(239, 68, 68, 0.25)' }} onClick={clearAll}>
+              <button className="v2-btn v2-btn-danger" style={{ backgroundColor: 'rgba(239, 68, 68, 0.08)', color: '#EF4444', borderColor: 'rgba(239, 68, 68, 0.25)' }} onClick={clearAll}>
                 <TrashIcon />
                 Clear All
               </button>
