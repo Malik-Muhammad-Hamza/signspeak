@@ -11,6 +11,15 @@ body {
   color: #1F2937;
 }
 
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 @keyframes fade-in-up {
   from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -186,4 +195,252 @@ body {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
+}
+
+/* Responsive v2 layout */
+.v2-page-bg {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.v2-page-bg *,
+.v2-modal * {
+  min-width: 0;
+}
+
+.v2-card,
+.v2-camera-section,
+.v2-transcript-section,
+.v2-transcript-card,
+.v2-prediction-badge,
+.v2-word-chips-wrapper,
+.v2-sentence-row,
+.v2-status-card {
+  max-width: 100%;
+}
+
+.v2-header {
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  padding: clamp(14px, 2vw, 18px) clamp(16px, 3vw, 32px) !important;
+}
+
+.v2-logo-wrap {
+  flex: 1 1 220px;
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+.v2-logo-text {
+  font-size: clamp(1.25rem, 3vw, 1.5rem) !important;
+  line-height: 1.1;
+}
+
+.v2-version-badge {
+  flex-shrink: 0;
+}
+
+.v2-nav {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px !important;
+}
+
+.v2-main {
+  grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr) !important;
+  gap: clamp(20px, 2.5vw, 32px) !important;
+  padding: clamp(24px, 2.8vw, 40px) clamp(18px, 2.5vw, 32px) !important;
+  max-width: min(1240px, 100%) !important;
+}
+
+.v2-camera-section,
+.v2-transcript-section {
+  min-width: 0;
+}
+
+.v2-card-header {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.v2-camera-wrap {
+  aspect-ratio: 4 / 3;
+  max-height: clamp(360px, 54vh, 560px);
+  overflow: hidden;
+}
+
+.v2-camera-wrap video,
+.v2-camera-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+}
+
+.v2-transcript-card {
+  padding: clamp(18px, 2.2vw, 24px) !important;
+  gap: clamp(16px, 2vw, 20px) !important;
+}
+
+.v2-current-word-text {
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem) !important;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.v2-correction-buttons,
+.v2-word-chips-wrapper,
+.v2-vocab-chips {
+  flex-wrap: wrap;
+}
+
+.v2-sentence-row {
+  align-items: stretch !important;
+}
+
+.v2-sentence-text-wrapper {
+  min-width: min(220px, 100%) !important;
+}
+
+.v2-speak-button {
+  flex: 0 0 auto;
+}
+
+.v2-controls-row {
+  flex-wrap: wrap;
+  gap: 12px !important;
+}
+
+.v2-controls-row .v2-btn {
+  flex: 1 1 150px !important;
+}
+
+.v2-status-card {
+  flex-wrap: wrap;
+}
+
+.v2-prediction-badge {
+  flex-wrap: wrap;
+  gap: 12px !important;
+}
+
+.v2-vocab-chip {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
+.v2-modal-backdrop {
+  padding: clamp(14px, 4vw, 24px);
+}
+
+.v2-modal {
+  width: min(640px, calc(100vw - 28px));
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+}
+
+.v2-modal-content {
+  padding: clamp(18px, 4vw, 32px) !important;
+}
+
+.v2-modal-header {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: clamp(18px, 4vw, 24px) !important;
+}
+
+.v2-modal-title {
+  font-size: clamp(1.05rem, 4vw, 1.25rem) !important;
+  line-height: 1.2;
+}
+
+@media (max-width: 1100px) {
+  .v2-main {
+    grid-template-columns: 1fr !important;
+    max-width: 820px !important;
+  }
+
+  .v2-camera-wrap {
+    max-height: 62vh;
+    max-height: 62dvh;
+  }
+}
+
+@media (max-width: 640px) {
+  .v2-header {
+    align-items: flex-start !important;
+    padding: 14px 16px !important;
+  }
+
+  .v2-logo-wrap,
+  .v2-nav {
+    flex-basis: 100%;
+  }
+
+  .v2-nav {
+    justify-content: stretch;
+  }
+
+  .v2-nav .v2-btn {
+    flex: 1 1 140px;
+  }
+
+  .v2-main {
+    gap: 18px !important;
+    padding: 18px 14px 24px !important;
+  }
+
+  .v2-card {
+    border-radius: 20px;
+    box-shadow: 0 10px 28px rgba(86, 65, 43, 0.045);
+  }
+
+  .v2-card-header {
+    padding: 14px 16px !important;
+  }
+
+  .v2-transcript-card {
+    padding: 16px !important;
+  }
+
+  .v2-sentence-row {
+    flex-direction: column;
+    gap: 12px !important;
+  }
+
+  .v2-speak-button {
+    width: 100%;
+  }
+
+  .v2-modal {
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 390px) {
+  .v2-btn {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .v2-main {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .v2-controls-row {
+    flex-direction: column;
+  }
+
+  .v2-controls-row .v2-btn {
+    width: 100%;
+  }
+
+  .v2-word-chips-wrapper {
+    padding: 10px 12px !important;
+  }
 }

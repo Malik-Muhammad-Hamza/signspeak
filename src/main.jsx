@@ -13,7 +13,11 @@ if (params.has("v")) {
   window.history.replaceState(window.history.state, "", normalizedUrl);
 }
 
-createRoot(document.getElementById("root")).render(
+const rootElement = document.getElementById("root");
+const root = window.__signSpeakRoot ?? createRoot(rootElement);
+window.__signSpeakRoot = root;
+
+root.render(
   <StrictMode>
     <Suspense fallback={<div style={{ color: "#111827", padding: 40 }}>Loading SignSpeak...</div>}>
       <V2Demo />

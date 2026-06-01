@@ -25,7 +25,7 @@ export default function V2PredictionBadge({
 }) {
   if (error) {
     return (
-      <div style={{ ...styles.container, ...styles.errorContainer }} title={typeof error === 'string' ? error : undefined}>
+      <div className="v2-prediction-badge" style={{ ...styles.container, ...styles.errorContainer }} title={typeof error === 'string' ? error : undefined}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" strokeWidth="2.5" style={{ flexShrink: 0 }}>
           <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
           <line x1="12" y1="9" x2="12" y2="13" />
@@ -38,7 +38,7 @@ export default function V2PredictionBadge({
 
   if (!modelReady) {
     return (
-      <div style={styles.container}>
+      <div className="v2-prediction-badge" style={styles.container}>
         <div style={styles.loadingSpinner} />
         <span style={styles.loadingText}>Initializing engine…</span>
       </div>
@@ -50,7 +50,7 @@ export default function V2PredictionBadge({
     const needsCorrection = uncertainMessage?.includes('choose correction');
 
     return (
-      <div style={{ ...styles.container, ...styles.uncertainContainer }}>
+      <div className="v2-prediction-badge" style={{ ...styles.container, ...styles.uncertainContainer }}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D97706" strokeWidth="2" style={{ flexShrink: 0, marginTop: 1 }}>
           <circle cx="12" cy="12" r="10" />
           <line x1="12" y1="8" x2="12" y2="12" />
@@ -70,7 +70,7 @@ export default function V2PredictionBadge({
   }
 
   return (
-    <div style={styles.container}>
+    <div className="v2-prediction-badge" style={styles.container}>
       <span style={styles.metaLabel}>Current Sign</span>
       <span style={styles.label}>{label ?? '—'}</span>
     </div>
@@ -90,7 +90,8 @@ const styles = {
     color: '#1F2937',
     boxShadow: '0 16px 40px rgba(86, 65, 43, 0.05)',
     width: '100%',
-    minWidth: '280px',
+    maxWidth: '100%',
+    minWidth: 0,
   },
   errorContainer: {
     background: '#FFF5F5',
@@ -145,5 +146,20 @@ const styles = {
     color: '#B91C1C',
     fontSize: '12px',
     fontWeight: 600,
+  },
+  metaLabel: {
+    color: '#6B7280',
+    fontSize: '12px',
+    fontWeight: 650,
+    textTransform: 'uppercase',
+    letterSpacing: '0.04em',
+    whiteSpace: 'nowrap',
+  },
+  label: {
+    color: '#111827',
+    fontSize: 'clamp(1.4rem, 6vw, 2.2rem)',
+    fontWeight: 800,
+    lineHeight: 1,
+    overflowWrap: 'anywhere',
   },
 };

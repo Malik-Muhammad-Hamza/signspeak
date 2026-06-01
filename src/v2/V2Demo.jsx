@@ -203,13 +203,13 @@ export default function V2Demo() {
   // ── Render ────────────────────────────────────────────────────────────────────
   return (
     <div className="v2-page-bg">
-      <header style={styles.header}>
-        <div style={styles.logoWrap}>
+      <header className="v2-header" style={styles.header}>
+        <div className="v2-logo-wrap" style={styles.logoWrap}>
           <LogoIcon />
-          <span style={styles.logoText}>SignSpeak</span>
-          <span style={styles.v2Badge}>v2 TCN</span>
+          <span className="v2-logo-text" style={styles.logoText}>SignSpeak</span>
+          <span className="v2-version-badge" style={styles.v2Badge}>v2 TCN</span>
         </div>
-        <nav style={styles.nav}>
+        <nav className="v2-nav" style={styles.nav}>
           <button
             type="button"
             className="v2-btn v2-btn-secondary"
@@ -227,11 +227,11 @@ export default function V2Demo() {
         </nav>
       </header>
 
-      <main style={styles.main}>
+      <main className="v2-main" style={styles.main}>
         {/* ── Left Column: Live Interpreter Dashboard ── */}
-        <section style={styles.cameraSection}>
-          <div className="v2-card">
-            <div style={styles.cardHeader}>
+        <section className="v2-camera-section" style={styles.cameraSection}>
+          <div className="v2-card v2-camera-card">
+            <div className="v2-card-header" style={styles.cardHeader}>
               <div style={{ display: 'flex', alignItems: 'center' }}>
                 <ActivePulseIcon />
                 <span style={styles.cardHeaderTitle}>Gesture Camera</span>
@@ -261,7 +261,7 @@ export default function V2Demo() {
                   ? '#15803D' 
                   : '#6B7280',
               }}>
-                <span style={{
+                <span className="v2-current-word-text" style={{
                   width: '6px',
                   height: '6px',
                   borderRadius: '50%',
@@ -279,7 +279,7 @@ export default function V2Demo() {
               </div>
             </div>
 
-            <div style={styles.cameraWrap}>
+            <div className="v2-camera-wrap" style={styles.cameraWrap}>
               <Webcam
                 ref={webcamRef}
                 videoConstraints={WEBCAM_CONSTRAINTS}
@@ -302,10 +302,10 @@ export default function V2Demo() {
         </section>
 
         {/* ── Right Column: Sentence Builder & Vocabulary ── */}
-        <section style={styles.transcriptSection}>
+        <section className="v2-transcript-section" style={styles.transcriptSection}>
           
           {/* Transcript Panel */}
-          <div className="v2-card" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          <div className="v2-card v2-transcript-card" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
             <div style={styles.panelCardHeader}>
               <span style={styles.panelTitle}>Live Transcript</span>
             </div>
@@ -351,7 +351,7 @@ export default function V2Demo() {
                   </svg>
                   <span style={styles.correctionLabel}>Ambiguity resolution required:</span>
                 </div>
-                <div style={styles.correctionButtons}>
+                <div className="v2-correction-buttons" style={styles.correctionButtons}>
                   {correctionOptions.map(option => (
                     <button
                       key={option.label}
@@ -370,7 +370,7 @@ export default function V2Demo() {
             {/* Chips Container */}
             <div style={styles.chipsSection}>
               <p style={styles.fieldLabel}>Detected Words</p>
-              <div style={styles.wordChipsWrapper}>
+              <div className="v2-word-chips-wrapper" style={styles.wordChipsWrapper}>
                 {committedWords.length > 0 ? (
                   committedWords.map((w, i) => (
                     <span key={i} className="v2-vocab-chip" style={{ cursor: 'default' }}>
@@ -384,8 +384,8 @@ export default function V2Demo() {
             </div>
 
             {/* Synthesizer Display */}
-            <div style={styles.sentenceRow}>
-              <div style={styles.sentenceTextWrapper}>
+            <div className="v2-sentence-row" style={styles.sentenceRow}>
+              <div className="v2-sentence-text-wrapper" style={styles.sentenceTextWrapper}>
                 <span style={styles.fieldLabel}>Sentence</span>
                 <p style={{
                   ...styles.sentence,
@@ -396,7 +396,7 @@ export default function V2Demo() {
                 </p>
               </div>
               <button
-                className="v2-btn v2-btn-primary"
+                className="v2-btn v2-btn-primary v2-speak-button"
                 disabled={committedWords.length === 0}
                 onClick={speakSentence}
               >
@@ -405,7 +405,7 @@ export default function V2Demo() {
               </button>
             </div>
 
-            <div style={styles.controlsRow}>
+            <div className="v2-controls-row" style={styles.controlsRow}>
               <button className="v2-btn v2-btn-secondary" style={{ flex: 1 }} onClick={deleteLastWord}>
                 <DeleteIcon />
                 Delete Last
@@ -419,7 +419,7 @@ export default function V2Demo() {
 
           {/* Neural Engine Cards */}
           {!modelReady && !modelError && (
-            <div style={styles.statusCard}>
+            <div className="v2-status-card" style={styles.statusCard}>
               <div style={styles.spinner} />
               <div style={styles.statusTextCol}>
                 <p style={styles.statusTitle}>Synchronizing neural network</p>
@@ -428,7 +428,7 @@ export default function V2Demo() {
             </div>
           )}
           {modelError && (
-            <div style={{ ...styles.statusCard, borderColor: 'rgba(185, 28, 28, 0.2)', background: '#FFF5F5' }}>
+            <div className="v2-status-card" style={{ ...styles.statusCard, borderColor: 'rgba(185, 28, 28, 0.2)', background: '#FFF5F5' }}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" strokeWidth="2.5" style={{ flexShrink: 0, marginTop: 2 }}>
                 <circle cx="12" cy="12" r="10" />
                 <line x1="12" y1="8" x2="12" y2="12" />
@@ -441,7 +441,7 @@ export default function V2Demo() {
             </div>
           )}
           {handError && (
-            <div style={{ ...styles.statusCard, borderColor: 'rgba(185, 28, 28, 0.2)', background: '#FFF5F5' }}>
+            <div className="v2-status-card" style={{ ...styles.statusCard, borderColor: 'rgba(185, 28, 28, 0.2)', background: '#FFF5F5' }}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" strokeWidth="2.5" style={{ flexShrink: 0, marginTop: 2 }}>
                 <path d="M1 21h22L12 2 1 21z" />
                 <line x1="12" y1="9" x2="12" y2="13" />
@@ -464,12 +464,12 @@ export default function V2Demo() {
           onClick={() => setShowHowItWorks(false)}
         >
           <div
-            className="v2-modal"
+            className="v2-modal v2-modal-content"
             style={{ padding: '32px' }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-              <span style={{ fontSize: '20px', fontWeight: 750, color: '#111827', letterSpacing: '-0.02em' }}>How SignSpeak Works</span>
+            <div className="v2-modal-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
+              <span className="v2-modal-title" style={{ fontSize: '20px', fontWeight: 750, color: '#111827', letterSpacing: '-0.02em' }}>How SignSpeak Works</span>
               <button
                 type="button"
                 className="v2-btn v2-btn-secondary"
@@ -521,13 +521,13 @@ export default function V2Demo() {
           onClick={() => setShowSupportedSigns(false)}
         >
           <div
-            className="v2-modal"
+            className="v2-modal v2-modal-content"
             style={{ padding: '32px' }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
+            <div className="v2-modal-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
               <div>
-                <span style={{ fontSize: '20px', fontWeight: 750, color: '#111827', letterSpacing: '-0.02em', display: 'block' }}>Supported Signs</span>
+                <span className="v2-modal-title" style={{ fontSize: '20px', fontWeight: 750, color: '#111827', letterSpacing: '-0.02em', display: 'block' }}>Supported Signs</span>
                 <span style={{ fontSize: '12px', color: '#6B7280', marginTop: '4px', display: 'block' }}>20 signs recognized by the model</span>
               </div>
               <button
