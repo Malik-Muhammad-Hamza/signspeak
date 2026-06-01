@@ -15,10 +15,9 @@
  * uncertainMessage{string|null}  Human-readable hint (e.g. "Uncertain: Good / Thank You")
  */
 
-
 export default function V2PredictionBadge({
   label,
-  confidence,
+  _confidence,
   modelReady,
   error,
   uncertain       = false,
@@ -26,9 +25,13 @@ export default function V2PredictionBadge({
 }) {
   if (error) {
     return (
-      <div style={styles.container} title={typeof error === 'string' ? error : undefined}>
-        <span style={styles.errorIcon}>⚠️</span>
-        <span style={styles.errorText}>v2 pipeline error</span>
+      <div style={{ ...styles.container, ...styles.errorContainer }} title={typeof error === 'string' ? error : undefined}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" strokeWidth="2.5" style={{ flexShrink: 0 }}>
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          <line x1="12" y1="9" x2="12" y2="13" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+        <span style={styles.errorText}>Inference engine error</span>
       </div>
     );
   }
@@ -36,8 +39,8 @@ export default function V2PredictionBadge({
   if (!modelReady) {
     return (
       <div style={styles.container}>
-        <span style={styles.loadingDot} />
-        <span style={styles.loadingText}>Loading TCN model…</span>
+        <div style={styles.loadingSpinner} />
+        <span style={styles.loadingText}>Initializing engine…</span>
       </div>
     );
   }
@@ -48,87 +51,99 @@ export default function V2PredictionBadge({
 
     return (
       <div style={{ ...styles.container, ...styles.uncertainContainer }}>
-        <span style={styles.uncertainIcon}>⚖️</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D97706" strokeWidth="2" style={{ flexShrink: 0, marginTop: 1 }}>
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
         <div style={styles.uncertainText}>
-          <span style={styles.uncertainTitle}>Uncertain</span>
+          <span style={styles.uncertainTitle}>Sign Ambiguity Detected</span>
           {uncertainMessage && (
             <span style={styles.uncertainHint}>{uncertainMessage}</span>
           )}
           <span style={styles.uncertainSub}>
-            {needsCorrection ? 'Select the intended word' : 'Hold sign more clearly'}
+            {needsCorrection ? 'Select intended word below' : 'Hold gesture clearly in frame'}
           </span>
         </div>
       </div>
     );
   }
 
-  const pct = Math.round((confidence ?? 0) * 100);
-
   return (
     <div style={styles.container}>
-      <span style={styles.versionBadge}>v2</span>
+      <span style={styles.metaLabel}>Current Sign</span>
       <span style={styles.label}>{label ?? '—'}</span>
-      <div style={styles.barOuter} title={`${pct}% confidence`}>
-        <div
-          style={{
-            ...styles.barInner,
-            width: `${pct}%`,
-            background: pct > 70
-              ? 'linear-gradient(90deg, #00c896, #00e5b0)'
-              : pct > 40
-              ? 'linear-gradient(90deg, #f0b429, #f5c842)'
-              : 'linear-gradient(90deg, #e55353, #ff6b6b)',
-          }}
-        />
-      </div>
-      <span style={styles.pct}>{pct}%</span>
     </div>
   );
 }
 
 const styles = {
   container: {
-    display: 'flex', alignItems: 'center', gap: '10px',
-    padding: '8px 14px', borderRadius: '12px',
-    background: 'rgba(255,255,255,0.06)',
-    borderWidth: 1, borderStyle: 'solid', borderColor: 'rgba(255,255,255,0.12)',
-    backdropFilter: 'blur(8px)', fontSize: '14px', color: '#e0e0e0',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '20px',
+    padding: '14px 18px',
+    borderRadius: '24px',
+    background: '#FFFFFF',
+    border: '1px solid rgba(120, 86, 48, 0.16)',
+    fontSize: '14px',
+    color: '#1F2937',
+    boxShadow: '0 16px 40px rgba(86, 65, 43, 0.05)',
+    width: '100%',
+    minWidth: '280px',
+  },
+  errorContainer: {
+    background: '#FFF5F5',
+    borderColor: 'rgba(185, 28, 28, 0.2)',
+    gap: '12px',
   },
   uncertainContainer: {
-    background: 'rgba(240,180,41,0.12)',
-    borderWidth: 1, borderStyle: 'solid', borderColor: 'rgba(240,180,41,0.35)',
+    borderColor: 'rgba(120, 86, 48, 0.16)',
+    background: '#FFF8EF',
+    gap: '12px',
+    alignItems: 'flex-start',
   },
-  uncertainIcon: { fontSize: 20 },
   uncertainText: {
-    display: 'flex', flexDirection: 'column', gap: 2,
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 2,
   },
-  uncertainTitle: { fontWeight: 700, color: '#f0b429', fontSize: 13 },
-  uncertainHint:  { color: 'rgba(255,255,255,0.7)', fontSize: 12 },
-  uncertainSub:   { color: 'rgba(255,255,255,0.4)', fontSize: 11, fontStyle: 'italic' },
-  versionBadge: {
-    fontSize: '10px', fontWeight: 700, letterSpacing: '0.08em',
-    background: 'linear-gradient(135deg, #6c63ff, #48cfad)',
-    WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-    textTransform: 'uppercase',
+  uncertainTitle: {
+    fontWeight: 650,
+    color: '#D97706',
+    fontSize: '13px',
   },
-  label: {
-    fontSize: '28px', fontWeight: 800, color: '#ffffff',
-    minWidth: '28px', textAlign: 'center', fontFamily: 'monospace',
+  uncertainHint: {
+    color: '#4B5563',
+    fontSize: '12px',
+    lineHeight: 1.3,
   },
-  barOuter: {
-    flex: 1, height: '6px', borderRadius: '3px',
-    background: 'rgba(255,255,255,0.1)', overflow: 'hidden',
+  uncertainSub: {
+    color: '#6B7280',
+    fontSize: '11px',
   },
-  barInner: {
-    height: '100%', borderRadius: '3px',
-    transition: 'width 0.2s ease, background 0.2s ease',
+  labelSection: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 4,
   },
-  pct: { fontSize: '12px', color: 'rgba(255,255,255,0.55)', minWidth: '34px', textAlign: 'right' },
-  loadingDot: {
-    display: 'inline-block', width: '8px', height: '8px',
-    borderRadius: '50%', background: '#6c63ff',
+  loadingSpinner: {
+    width: '16px',
+    height: '16px',
+    border: '2px solid #EFE2D2',
+    borderTop: '2px solid #F97316',
+    borderRadius: '50%',
+    animation: 'spin 1s linear infinite',
+    flexShrink: 0,
   },
-  loadingText: { color: 'rgba(255,255,255,0.45)', fontSize: '12px' },
-  errorIcon: { fontSize: '16px' },
-  errorText: { color: '#ff6b6b', fontSize: '12px' },
+  loadingText: {
+    color: '#6B7280',
+    fontSize: '12px',
+    fontWeight: 500,
+  },
+  errorText: {
+    color: '#B91C1C',
+    fontSize: '12px',
+    fontWeight: 600,
+  },
 };

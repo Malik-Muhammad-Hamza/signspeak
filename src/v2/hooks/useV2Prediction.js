@@ -33,7 +33,7 @@ const CLASS_THRESHOLDS = {
 
 const MIN_TOP2_MARGIN = 0.10;
 const CONFUSION_PAIR_MARGIN = 0.18;
-const DEBUG_COMMIT = false;
+
 
 const DISPLAY_LABELS = {
   THANKYOU: 'THANK YOU',
@@ -72,10 +72,7 @@ function getThreshold(label) {
   return CLASS_THRESHOLDS[label] ?? CLASS_THRESHOLDS.DEFAULT;
 }
 
-function debugCommit(event, details) {
-  if (!DEBUG_COMMIT) return;
-  console.debug('[V2 commit]', event, details);
-}
+
 
 export function useV2Prediction({ onCommit } = {}) {
   const [modelReady, setModelReady] = useState(false);
@@ -139,7 +136,7 @@ export function useV2Prediction({ onCommit } = {}) {
     canCommitRef.current = true;
   }, [resetCandidate]);
 
-  const commitLabel = useCallback((label, source = 'auto') => {
+  const commitLabel = useCallback((label) => {
     if (!label) return;
 
     lastCommittedLabelRef.current = label;
@@ -153,7 +150,7 @@ export function useV2Prediction({ onCommit } = {}) {
     setCommitStatus(`Committed: ${DISPLAY_LABELS[label] || label}`);
     onCommitRef.current?.(label);
 
-    debugCommit('committed', { label, source });
+
   }, [resetCandidate]);
 
   const runPrediction = useCallback(async (sequence, handsDetectedCount = 0) => {
@@ -178,29 +175,9 @@ export function useV2Prediction({ onCommit } = {}) {
       const top2 = top[1] ?? { label: null, confidence: 0 };
       const margin = top1.confidence - top2.confidence;
       const threshold = getThreshold(top1.label);
-      const elapsed = top1.label === candidateLabelRef.current && candidateStartedAtRef.current
-        ? now - candidateStartedAtRef.current
-        : 0;
       const visibleHands = Math.min(Math.max(Number(handsDetectedCount) || 0, 0), 2);
-      const cooldownRemaining = Math.max(
-        0,
-        COMMIT_COOLDOWN_MS - (now - lastCommitTimeRef.current),
-      );
 
-      debugCommit('frame', {
-        label: top1.label,
-        confidence: top1.confidence,
-        candidateLabel: candidateLabelRef.current,
-        elapsedStabilityMs: elapsed,
-        threshold,
-        top2Label: top2.label,
-        top2Confidence: top2.confidence,
-        top2Margin: margin,
-        cooldownRemainingMs: cooldownRemaining,
-        handsDetectedCount: visibleHands,
-        canCommit: canCommitRef.current,
-        lastCommittedLabel: lastCommittedLabelRef.current,
-      });
+
 
       if (!top1.label || top1.confidence < threshold) {
         markPredictionInvalid();
@@ -208,17 +185,7 @@ export function useV2Prediction({ onCommit } = {}) {
         setUncertainMessage(null);
         setCorrectionOptions([]);
         setCommitStatus('Detecting…');
-        debugCommit('blocked', {
-          reason: 'below_threshold',
-          label: top1.label,
-          confidence: top1.confidence,
-          threshold,
-          candidateLabel: candidateLabelRef.current,
-          elapsedStabilityMs: 0,
-          top2Margin: margin,
-          cooldownRemainingMs: cooldownRemaining,
-          handsDetectedCount: visibleHands,
-        });
+
         return;
       }
 
@@ -232,19 +199,7 @@ export function useV2Prediction({ onCommit } = {}) {
           { label: top2.label, confidence: top2.confidence },
         ]);
         setCommitStatus(msg);
-        debugCommit('blocked', {
-          reason: 'correction_pair_margin',
-          label: top1.label,
-          confidence: top1.confidence,
-          threshold,
-          candidateLabel: candidateLabelRef.current,
-          elapsedStabilityMs: 0,
-          top2Label: top2.label,
-          top2Margin: margin,
-          requiredMargin: CONFUSION_PAIR_MARGIN,
-          cooldownRemainingMs: cooldownRemaining,
-          handsDetectedCount: visibleHands,
-        });
+
         return;
       }
 
@@ -254,19 +209,7 @@ export function useV2Prediction({ onCommit } = {}) {
         setUncertainMessage(null);
         setCorrectionOptions([]);
         setCommitStatus('Detecting…');
-        debugCommit('blocked', {
-          reason: 'low_top2_margin',
-          label: top1.label,
-          confidence: top1.confidence,
-          threshold,
-          candidateLabel: candidateLabelRef.current,
-          elapsedStabilityMs: 0,
-          top2Label: top2.label,
-          top2Margin: margin,
-          requiredMargin: MIN_TOP2_MARGIN,
-          cooldownRemainingMs: cooldownRemaining,
-          handsDetectedCount: visibleHands,
-        });
+
         return;
       }
 
@@ -281,33 +224,13 @@ export function useV2Prediction({ onCommit } = {}) {
         setUncertainMessage(msg);
         setCorrectionOptions([]);
         setCommitStatus(msg);
-        debugCommit('blocked', {
-          reason: 'two_hands_required',
-          label: top1.label,
-          confidence: top1.confidence,
-          threshold,
-          candidateLabel: candidateLabelRef.current,
-          elapsedStabilityMs: 0,
-          top2Margin: margin,
-          cooldownRemainingMs: cooldownRemaining,
-          handsDetectedCount: visibleHands,
-        });
+
         return;
       }
 
       if (!canCommitRef.current && top1.label === lastCommittedLabelRef.current) {
         setCommitStatus(`Committed: ${DISPLAY_LABELS[top1.label] || top1.label}`);
-        debugCommit('blocked', {
-          reason: 'duplicate_hold',
-          label: top1.label,
-          confidence: top1.confidence,
-          threshold,
-          candidateLabel: candidateLabelRef.current,
-          elapsedStabilityMs: elapsed,
-          top2Margin: margin,
-          cooldownRemainingMs: cooldownRemaining,
-          handsDetectedCount: visibleHands,
-        });
+
         return;
       }
 
@@ -315,70 +238,29 @@ export function useV2Prediction({ onCommit } = {}) {
         candidateLabelRef.current = top1.label;
         candidateStartedAtRef.current = now;
         setCommitStatus('Stabilizing…');
-        debugCommit('blocked', {
-          reason: 'candidate_started',
-          label: top1.label,
-          confidence: top1.confidence,
-          threshold,
-          candidateLabel: candidateLabelRef.current,
-          elapsedStabilityMs: 0,
-          top2Margin: margin,
-          cooldownRemainingMs: cooldownRemaining,
-          handsDetectedCount: visibleHands,
-        });
+
         return;
       }
 
       const stableElapsed = now - candidateStartedAtRef.current;
       if (stableElapsed < COMMIT_STABILITY_MS) {
         setCommitStatus('Stabilizing…');
-        debugCommit('blocked', {
-          reason: 'stability_window',
-          label: top1.label,
-          confidence: top1.confidence,
-          threshold,
-          candidateLabel: candidateLabelRef.current,
-          elapsedStabilityMs: stableElapsed,
-          requiredStabilityMs: COMMIT_STABILITY_MS,
-          top2Margin: margin,
-          cooldownRemainingMs: cooldownRemaining,
-          handsDetectedCount: visibleHands,
-        });
+
         return;
       }
 
       const sinceLast = now - lastCommitTimeRef.current;
       if (sinceLast < COMMIT_COOLDOWN_MS) {
-        debugCommit('blocked', {
-          reason: 'cooldown',
-          label: top1.label,
-          confidence: top1.confidence,
-          threshold,
-          candidateLabel: candidateLabelRef.current,
-          elapsedStabilityMs: stableElapsed,
-          top2Margin: margin,
-          cooldownRemainingMs: COMMIT_COOLDOWN_MS - sinceLast,
-          handsDetectedCount: visibleHands,
-        });
+
         return;
       }
 
       if (top1.label === lastCommittedLabelRef.current) {
-        debugCommit('blocked', {
-          reason: 'duplicate_label',
-          label: top1.label,
-          confidence: top1.confidence,
-          threshold,
-          candidateLabel: candidateLabelRef.current,
-          elapsedStabilityMs: stableElapsed,
-          top2Margin: margin,
-          cooldownRemainingMs: 0,
-          handsDetectedCount: visibleHands,
-        });
+
         return;
       }
 
-      commitLabel(top1.label, 'auto');
+      commitLabel(top1.label);
     } catch (err) {
       console.error('[useV2Prediction] Inference error:', err);
     } finally {
@@ -387,7 +269,7 @@ export function useV2Prediction({ onCommit } = {}) {
   }, [commitLabel, markPredictionInvalid, resetCandidate]);
 
   const commitCorrection = useCallback((label) => {
-    commitLabel(label, 'manual_correction');
+    commitLabel(label);
   }, [commitLabel]);
 
   const clearOnNoHand = useCallback(() => {
@@ -401,7 +283,7 @@ export function useV2Prediction({ onCommit } = {}) {
     resetCandidate();
     lastCommittedLabelRef.current = null;
     canCommitRef.current = true;
-    debugCommit('reset', { reason: 'no_hand' });
+
   }, [resetCandidate]);
 
   const resetPrediction = useCallback(() => {
@@ -416,7 +298,7 @@ export function useV2Prediction({ onCommit } = {}) {
     lastCommittedLabelRef.current = null;
     lastCommitTimeRef.current = 0;
     canCommitRef.current = true;
-    debugCommit('reset', { reason: 'manual_reset' });
+
   }, [resetCandidate]);
 
   /**

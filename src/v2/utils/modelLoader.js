@@ -37,15 +37,13 @@ export async function loadV2Model() {
     return { model: cachedModel, labelMap: cachedLabelMap };
   }
 
-  console.log('[V2 ModelLoader] modelUrl    :', MODEL_URL);
-  console.log('[V2 ModelLoader] labelMapUrl :', LABEL_MAP_URL);
 
   const labelRes = await fetch(LABEL_MAP_URL);
   if (!labelRes.ok) {
     throw new Error(`[V2 ModelLoader] Failed to fetch label map: HTTP ${labelRes.status}`);
   }
   const labelMap = await labelRes.json();
-  console.log('[V2 ModelLoader] label map loaded:', labelMap);
+
 
   let model;
   try {
