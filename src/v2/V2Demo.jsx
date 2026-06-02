@@ -19,7 +19,6 @@ import V2PredictionBadge from './components/V2PredictionBadge';
 
 // Display name overrides (internal label -> display string)
 const DISPLAY_LABELS = {
-  THANKYOU: 'THANK YOU',
   ME: 'I / ME',
   FOOD: 'FOOD / EAT',
 };
@@ -29,19 +28,18 @@ const toDisplayLabel = (label) => DISPLAY_LABELS[label] || label;
 // Kept separate from DISPLAY_LABELS so slashes never leak into sentences.
 const SPOKEN_LABELS = {
   ME: 'I',
-  THANKYOU: 'thank you',
   FOOD: 'food',
   BATHROOM: 'bathroom',
 };
 
 const PHRASE_MAP = {
   'ME WANT WATER': 'I want water.',
-  'ME WANT FOOD': 'I want food.',
-  'ME NEED HELP': 'I need help.',
-  'ME NEED BATHROOM': 'I need the bathroom.',
-  'ME SICK': 'I am sick.',
   'WHERE BATHROOM': 'Where is the bathroom?',
   'MORE WATER PLEASE': 'More water, please.',
+  'ME WANT FOOD': 'I want food.',
+  'HELP': 'Help.',
+  'YES': 'Yes.',
+  'NO': 'No.',
 };
 
 const toFallbackWord = (label) => {
@@ -59,7 +57,7 @@ const SIGN_GROUPS = [
   {
     name: 'Basic Gestures',
     color: '#D97706',
-    signs: ['Hello', 'Yes', 'No', 'Please', 'Sorry', 'Thank You'],
+    signs: ['Hello', 'Yes', 'No', 'Please', 'Sorry'],
   },
   {
     name: 'Needs & Requests',
@@ -69,7 +67,7 @@ const SIGN_GROUPS = [
   {
     name: 'Sentence Builders',
     color: '#4B5563',
-    signs: ['I / Me', 'You', 'Want', 'Need', 'Where', 'Home', 'Sick'],
+    signs: ['I / Me', 'You', 'Want', 'Where', 'Home'],
   },
   {
     name: 'Directives',
@@ -576,7 +574,7 @@ export default function V2Demo() {
             <div className="v2-modal-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
               <div>
                 <span className="v2-modal-title" style={{ fontSize: '20px', fontWeight: 750, color: '#111827', letterSpacing: '-0.02em', display: 'block' }}>Supported Signs</span>
-                <span style={{ fontSize: '12px', color: '#6B7280', marginTop: '4px', display: 'block' }}>20 signs recognized by the model</span>
+                <span style={{ fontSize: '12px', color: '#6B7280', marginTop: '4px', display: 'block' }}>17 signs recognized by the model</span>
               </div>
               <button
                 type="button"
@@ -603,7 +601,7 @@ export default function V2Demo() {
             </div>
             <div style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid #EADCCB' }}>
               <p style={{ ...styles.disclaimer, fontSize: '12px', lineHeight: 1.5 }}>
-                ⓘ Some visually similar signs may show correction options.
+                ⓘ Prototype note: SignSpeak supports a limited trained vocabulary some gestures may get confused results.
               </p>
             </div>
           </div>

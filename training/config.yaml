@@ -34,7 +34,7 @@ preprocessing:
 
 # ─── Model ───────────────────────────────────────────────────────────────────
 model:
-  num_classes: 20    # must match len(hf_dataset.selected_classes)
+  num_classes: 19    # must match len(hf_dataset.selected_classes)
   tcn_filters: [64, 128, 256]
   tcn_kernel_size: 3
   dropout: 0.3
@@ -76,7 +76,6 @@ hf_dataset:
     - "YES"
     - "NO"
     - "HELP"
-    - "THANKYOU"
     - "PLEASE"
     - "SORRY"
     - "GOOD"
@@ -106,9 +105,6 @@ hf_dataset:
   # Values list dataset label variants that should map to the canonical class.
   # The canonical name itself MUST appear in the list to match its own entries.
   class_aliases:
-    THANKYOU:
-      - "THANKYOU"
-      - "THANK YOU"
     ME:
       - "ME"
       - "I"
@@ -138,7 +134,6 @@ hf_dataset:
     ME:       "I / ME"
     FOOD:     "FOOD / EAT"
     BATHROOM: "BATHROOM"
-    THANKYOU: "THANK YOU"
 
 # ─── Data Augmentation (applied to the training split during dataset build, off by default) ────────────────────
 # Enable these to improve generalisation for weak/low-data classes.

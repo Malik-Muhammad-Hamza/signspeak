@@ -19,9 +19,10 @@ const PREDICTION_INTERVAL_MS = 100;
 const COMMIT_STABILITY_MS = 300;
 const COMMIT_COOLDOWN_MS = 500;
 
+const DISABLED_LABELS = new Set(['THANKYOU']);
+
 const DEFAULT_CONFIDENCE_THRESHOLD = 0.68;
 const CLASS_THRESHOLDS = {
-  THANKYOU: 0.72,
   HOME: 0.70,
   STOP: 0.70,
   SICK: 0.70,
@@ -36,7 +37,6 @@ const CONFUSION_PAIR_MARGIN = 0.18;
 
 
 const DISPLAY_LABELS = {
-  THANKYOU: 'THANK YOU',
   ME: 'I / ME',
   FOOD: 'FOOD / EAT',
 };
@@ -47,15 +47,11 @@ const TWO_HAND_REQUIRED_SIGNS = new Set([
 ]);
 
 const CORRECTION_PAIRS = [
-  new Set(['GOOD', 'THANKYOU']),
-  new Set(['HELLO', 'THANKYOU']),
   new Set(['PLEASE', 'SORRY']),
   new Set(['STOP', 'HELP']),
   new Set(['ME', 'SORRY']),
   new Set(['ME', 'GOOD']),
-  new Set(['ME', 'THANKYOU']),
   new Set(['STOP', 'GOOD']),
-  new Set(['STOP', 'THANKYOU']),
   new Set(['STOP', 'WANT']),
   new Set(['NEED', 'MORE']),
   new Set(['WANT', 'HELP']),
@@ -164,8 +160,17 @@ export function useV2Prediction({ onCommit } = {}) {
     runningRef.current = true;
 
     try {
-      const { rawLabel, confidence, topPredictions: top } =
+      let { rawLabel, confidence, topPredictions: top } =
         await runInference(modelRef.current, labelMapRef.current, sequence);
+
+      top = top.filter(p => !DISABLED_LABELS.has(p.label));
+      if (top.length > 0) {
+        rawLabel = top[0].label;
+        confidence = top[0].confidence;
+      } else {
+        rawLabel = null;
+        confidence = 0;
+      }
 
       setLiveLabel(rawLabel);
       setLiveConfidence(confidence);

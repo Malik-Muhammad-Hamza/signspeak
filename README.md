@@ -24,12 +24,13 @@ https://malik-muhammad-hamza.github.io/signspeak/
 
 ## Supported Signs
 
+The deployed app intentionally hides/removes unstable labels from the public demo. Some experimental labels were excluded from the public demo vocabulary to keep recognition behavior stable. The app remains a limited-vocabulary prototype, not a full ASL translator.
+
 ```text
 HELLO
 YES
 NO
 HELP
-THANK YOU
 PLEASE
 SORRY
 GOOD
@@ -38,12 +39,10 @@ WATER
 I / ME
 YOU
 WANT
-NEED
 FOOD / EAT
 MORE
 BATHROOM
 HOME
-SICK
 WHERE
 ```
 
