@@ -121,12 +121,9 @@ For Vercel root deployment, use a root base path build configuration before depl
 - Body or face-contact signs can be harder because the model uses hand landmarks only.
 - Text-to-speech pronunciation depends on browser and system voice support.
 
-## Team Members
+## Developer
 
-- Muhammad Hamza - Group Leader - 2K23-815
-- Ahmad Fazeel - 2K23-850
-- Ramish Ali - 2K23-811
-- Abdul Munim - 2K23-836
+- Muhammad Hamza
 
 ## Department
 
