@@ -101,11 +101,8 @@ Testing was conducted manually across various lighting conditions, hand distance
 ## 18. Conclusion
 SignSpeak successfully demonstrates that real-time, browser-based sign language recognition is possible without heavy backend infrastructure. While limited in scope to a subset of static alphabets, it establishes a solid foundation for future development in accessible communication tools.
 
-## 19. Team Members
-- Muhammad Hamza - Group Leader - 2K23-815
-- Ahmad Fazeel - 2K23-850
-- Ramish Ali - 2K23-811
-- Abdul Munim - 2K23-836
+## 19. Built By
+- Muhammad Hamza
 
 ## 20. References
 - React
